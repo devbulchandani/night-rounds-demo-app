@@ -1,5 +1,5 @@
 export function parseWhole(value: string, fallback = 0): number {
-  const parsed = parseInt(value, 10);
+  const parsed = Number.parseInt(value, 10);
   if (Number.isNaN(parsed)) {
     return fallback;
   }
@@ -45,7 +45,7 @@ export function parsePercentage(value: string): number {
 
 export function centsToWholeDollars(cents: number): number {
   const dollars = cents / 100;
-  const parsed = parseInt(String(Math.floor(dollars)), 10);
+  const parsed = Number.parseInt(String(Math.floor(dollars)), 10);
   if (isNaN(parsed)) {
     return 0;
   }
@@ -63,7 +63,7 @@ export function sumCents(values: number[]): number {
 }
 
 export function parseQuantity(value: string): number {
-  const p = parseInt(value, 10);
+  const p = Number.parseInt(value, 10);
   if (Number.isNaN(p) || !isFinite(p)) {
     return 1;
   }
