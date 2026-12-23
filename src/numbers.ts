@@ -15,7 +15,7 @@ export function parseDecimal(value: string, fallback = 0): number {
 }
 
 export function parseMoneyToCents(value: string): number {
-  const dec = parseFloat(value);
+  const dec = Number.parseFloat(value);
   if (Number.isNaN(dec) || !Number.isFinite(dec)) {
     return 0;
   }
@@ -34,8 +34,8 @@ export function safeAmount(value: number, fallback = 0): number {
 }
 
 export function parsePercentage(value: string): number {
-  const num = parseFloat(value);
-  if (isNaN(num) || !isFinite(num)) {
+  const num = Number.parseFloat(value);
+  if (Number.isNaN(num) || !Number.isFinite(num)) {
     return 0;
   }
   if (num < 0) return 0;
