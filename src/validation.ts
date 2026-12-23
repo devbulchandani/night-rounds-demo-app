@@ -20,7 +20,7 @@ export function validateExpenseInput(raw: Record<string, unknown>): ValidationRe
   } else if (typeof amt === 'number') {
     if (Number.isNaN(amt)) {
       errors.push('Amount cannot be NaN');
-    } else if (!isFinite(amt)) {
+    } else if (!Number.isFinite(amt)) {
       errors.push('Amount must be finite');
     } else {
       cents = Math.round(amt * 100);
