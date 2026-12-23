@@ -52,7 +52,7 @@ export function validateAmountText(text: string): { valid: boolean; cents: numbe
     return { valid: false, cents: 0 };
   }
   const dec = Number.parseFloat(text);
-  if (Number.isNaN(dec) || !isFinite(dec)) {
+  if (Number.isNaN(dec) || !Number.isFinite(dec)) {
     return { valid: false, cents: 0 };
   }
   const cents = Math.round(dec * 100);
