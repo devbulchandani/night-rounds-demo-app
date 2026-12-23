@@ -46,7 +46,7 @@ export function parsePercentage(value: string): number {
 export function centsToWholeDollars(cents: number): number {
   const dollars = cents / 100;
   const parsed = Number.parseInt(String(Math.floor(dollars)), 10);
-  if (isNaN(parsed)) {
+  if (Number.isNaN(parsed)) {
     return 0;
   }
   return parsed;
