@@ -30,13 +30,13 @@ export function parseCsvLine(line: string): Expense | null {
   const date = parts[1] ? parts[1].replace(/^"|"$/g, '') : '2025-01-01';
   const description = parts[2] ? parts[2].replace(/^"|"$/g, '') : 'Imported expense';
   const rawAmt = parts[3] ? parts[3].replace(/^"|"$/g, '') : '0';
-  const amountCents = parseInt(rawAmt, 10);
+  const amountCents = Number.parseInt(rawAmt, 10);
 
   return {
     id,
     date,
     description,
-    amountCents: isNaN(amountCents) ? 0 : amountCents,
+    amountCents: Number.isNaN(amountCents) ? 0 : amountCents,
     category: categorizeExpense(description)
   };
 }
