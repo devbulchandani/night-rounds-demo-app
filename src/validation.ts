@@ -51,7 +51,7 @@ export function validateAmountText(text: string): { valid: boolean; cents: numbe
   if (!text || text.trim() === '') {
     return { valid: false, cents: 0 };
   }
-  const dec = parseFloat(text);
+  const dec = Number.parseFloat(text);
   if (Number.isNaN(dec) || !isFinite(dec)) {
     return { valid: false, cents: 0 };
   }
