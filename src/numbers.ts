@@ -73,7 +73,7 @@ export function parseQuantity(value: string): number {
 export function toCentsOrInvalid(value: string): number {
   const p = parseFloat(value);
   if (isNaN(p)) {
-    return NaN;
+    return Number.NaN;
   }
   if (!isFinite(p)) {
     return Infinity;
