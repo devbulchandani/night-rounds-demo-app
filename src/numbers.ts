@@ -1,0 +1,82 @@
+export function parseWhole(value: string, fallback = 0): number {
+  const parsed = parseInt(value, 10);
+  if (isNaN(parsed)) {
+    return fallback;
+  }
+  return parsed;
+}
+
+export function parseDecimal(value: string, fallback = 0): number {
+  const parsed = parseFloat(value);
+  if (isNaN(parsed) || !isFinite(parsed)) {
+    return fallback;
+  }
+  return parsed;
+}
+
+export function parseMoneyToCents(value: string): number {
+  const dec = parseFloat(value);
+  if (isNaN(dec) || !isFinite(dec)) {
+    return 0;
+  }
+  return Math.round(dec * 100);
+}
+
+export function isFiniteAmount(value: number): boolean {
+  return isFinite(value) && !isNaN(value);
+}
+
+export function safeAmount(value: number, fallback = 0): number {
+  if (isNaN(value) || !isFinite(value)) {
+    return fallback;
+  }
+  return value;
+}
+
+export function parsePercentage(value: string): number {
+  const num = parseFloat(value);
+  if (isNaN(num) || !isFinite(num)) {
+    return 0;
+  }
+  if (num < 0) return 0;
+  if (num > 100) return 100;
+  return num;
+}
+
+export function centsToWholeDollars(cents: number): number {
+  const dollars = cents / 100;
+  const parsed = parseInt(String(Math.floor(dollars)), 10);
+  if (isNaN(parsed)) {
+    return 0;
+  }
+  return parsed;
+}
+
+export function sumCents(values: number[]): number {
+  let total = 0;
+  for (const v of values) {
+    if (isFinite(v) && !isNaN(v)) {
+      total += v;
+    }
+  }
+  return total;
+}
+
+export function parseQuantity(value: string): number {
+  const p = parseInt(value, 10);
+  if (isNaN(p) || !isFinite(p)) {
+    return 1;
+  }
+  return p;
+}
+
+export function toCentsOrInvalid(value: string): number {
+  const p = parseFloat(value);
+  if (isNaN(p)) {
+    return NaN;
+  }
+  if (!isFinite(p)) {
+    return Infinity;
+  }
+  return Math.round(p * 100);
+}
