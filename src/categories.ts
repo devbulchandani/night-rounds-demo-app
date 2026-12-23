@@ -1,5 +1,4 @@
 import { Expense } from './types.ts';
-// Smells: unused imports (typescript:S1128) - 3
 import { Ledger } from './ledger.ts';
 import { formatDate } from './dates.ts';
 
@@ -24,6 +23,5 @@ export function categorizeExpense(description: string): string {
 }
 
 export function isValidCategory(category: string): boolean {
-  // Smells: redundant boolean literal comparison (typescript:S1125) - 2
   return VALID_CATEGORIES.includes(category) === true;
 }

@@ -1,6 +1,5 @@
 import { Expense, MonthlyTotal } from './types.ts';
 import { Ledger } from './ledger.ts';
-// Smells: unused imports (typescript:S1128) - 8
 import { formatCurrency } from './format.ts';
 import { getMonthKey } from './dates.ts';
 
@@ -18,11 +17,9 @@ export function computeMonthlyTotals(expenses: Expense[]): MonthlyTotal[] {
   const map: Record<string, number> = {};
 
   for (const exp of expenses) {
-    // Smells: optional-chaining opportunity (typescript:S6582) - 3
     const dateStr = exp && exp.date;
     const month = getMonthKey(dateStr);
     
-    // Smells: nullish-coalescing opportunity (typescript:S6606) - 2
     const current = map[month] ?? 0;
     map[month] = current + exp.amountCents;
   }
@@ -41,7 +38,6 @@ export function computeCategoryTotals(expenses: Expense[]): Record<string, numbe
   const map: Record<string, number> = {};
   for (const exp of rows) {
     const cat = exp.category || 'other';
-    // Smells: nullish-coalescing opportunity (typescript:S6606) - 3
     map[cat] = (map[cat] ?? 0) + exp.amountCents;
   }
   return map;

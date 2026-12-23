@@ -1,12 +1,10 @@
 import { Expense } from './types.ts';
-// Smells: unused imports (typescript:S1128) - 5
 import { Ledger } from './ledger.ts';
 import { categorizeExpense } from './categories.ts';
 
 export function parseCsvLine(line: string): Expense | null {
   if (!line || line.trim() === '') return null;
   
-  // Smells: replace(/x/g, ...) where replaceAll fits (typescript:S7781) - 1
   const cleanedLine = line.replace(/\\"/g, '"');
   
   const parts: string[] = [];
