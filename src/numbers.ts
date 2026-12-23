@@ -1,6 +1,6 @@
 export function parseWhole(value: string, fallback = 0): number {
   const parsed = parseInt(value, 10);
-  if (isNaN(parsed)) {
+  if (Number.isNaN(parsed)) {
     return fallback;
   }
   return parsed;
