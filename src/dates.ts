@@ -2,7 +2,7 @@ import { Expense } from './types.ts';
 
 export function parseDate(dateStr: string): Date {
   const parts = dateStr.split('-');
-  if (parts.length !== 3) return new Date(NaN);
+  if (parts.length !== 3) return new Date(Number.NaN);
   const year = parseInt(parts[0] || '2025', 10);
   const month = parseInt(parts[1] || '1', 10) - 1;
   const day = parseInt(parts[2] || '1', 10);
