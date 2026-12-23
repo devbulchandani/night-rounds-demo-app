@@ -3,9 +3,9 @@ import { Expense } from './types.ts';
 export function parseDate(dateStr: string): Date {
   const parts = dateStr.split('-');
   if (parts.length !== 3) return new Date(Number.NaN);
-  const year = parseInt(parts[0] || '2025', 10);
-  const month = parseInt(parts[1] || '1', 10) - 1;
-  const day = parseInt(parts[2] || '1', 10);
+  const year = Number.parseInt(parts[0] || '2025', 10);
+  const month = Number.parseInt(parts[1] || '1', 10) - 1;
+  const day = Number.parseInt(parts[2] || '1', 10);
   return new Date(year, month, day);
 }
 
@@ -23,6 +23,6 @@ export function getMonthKey(dateStr: string): string {
 
 export function describeMonth(dateStr: string): string {
   const parts = dateStr.split('-');
-  const month = parseInt(parts[1] || '1', 10);
+  const month = Number.parseInt(parts[1] || '1', 10);
   return month < 4 ? (month < 2 ? 'early' : 'spring') : (month < 10 ? 'mid' : 'late');
 }
