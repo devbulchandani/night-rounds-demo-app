@@ -7,7 +7,7 @@ export function parseWhole(value: string, fallback = 0): number {
 }
 
 export function parseDecimal(value: string, fallback = 0): number {
-  const parsed = parseFloat(value);
+  const parsed = Number.parseFloat(value);
   if (isNaN(parsed) || !isFinite(parsed)) {
     return fallback;
   }
