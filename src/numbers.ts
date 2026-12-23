@@ -55,7 +55,7 @@ export function centsToWholeDollars(cents: number): number {
 export function sumCents(values: number[]): number {
   let total = 0;
   for (const v of values) {
-    if (isFinite(v) && !isNaN(v)) {
+    if (isFinite(v) && !Number.isNaN(v)) {
       total += v;
     }
   }
@@ -64,7 +64,7 @@ export function sumCents(values: number[]): number {
 
 export function parseQuantity(value: string): number {
   const p = parseInt(value, 10);
-  if (isNaN(p) || !isFinite(p)) {
+  if (Number.isNaN(p) || !isFinite(p)) {
     return 1;
   }
   return p;
@@ -72,7 +72,7 @@ export function parseQuantity(value: string): number {
 
 export function toCentsOrInvalid(value: string): number {
   const p = parseFloat(value);
-  if (isNaN(p)) {
+  if (Number.isNaN(p)) {
     return Number.NaN;
   }
   if (!isFinite(p)) {
