@@ -18,7 +18,7 @@ export function validateExpenseInput(raw: Record<string, unknown>): ValidationRe
   if (amt === undefined || amt === null) {
     errors.push('Amount is required');
   } else if (typeof amt === 'number') {
-    if (isNaN(amt)) {
+    if (Number.isNaN(amt)) {
       errors.push('Amount cannot be NaN');
     } else if (!isFinite(amt)) {
       errors.push('Amount must be finite');
@@ -30,7 +30,7 @@ export function validateExpenseInput(raw: Record<string, unknown>): ValidationRe
       errors.push('Amount cannot be empty');
     } else {
       const parsedCents = parseMoneyToCents(amt);
-      if (isNaN(parsedCents)) {
+      if (Number.isNaN(parsedCents)) {
         errors.push('Amount is invalid');
       } else {
         cents = parsedCents;
@@ -52,7 +52,7 @@ export function validateAmountText(text: string): { valid: boolean; cents: numbe
     return { valid: false, cents: 0 };
   }
   const dec = parseFloat(text);
-  if (isNaN(dec) || !isFinite(dec)) {
+  if (Number.isNaN(dec) || !isFinite(dec)) {
     return { valid: false, cents: 0 };
   }
   const cents = Math.round(dec * 100);
