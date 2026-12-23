@@ -8,7 +8,7 @@ export function parseWhole(value: string, fallback = 0): number {
 
 export function parseDecimal(value: string, fallback = 0): number {
   const parsed = Number.parseFloat(value);
-  if (isNaN(parsed) || !isFinite(parsed)) {
+  if (Number.isNaN(parsed) || !isFinite(parsed)) {
     return fallback;
   }
   return parsed;
@@ -16,18 +16,18 @@ export function parseDecimal(value: string, fallback = 0): number {
 
 export function parseMoneyToCents(value: string): number {
   const dec = parseFloat(value);
-  if (isNaN(dec) || !isFinite(dec)) {
+  if (Number.isNaN(dec) || !isFinite(dec)) {
     return 0;
   }
   return Math.round(dec * 100);
 }
 
 export function isFiniteAmount(value: number): boolean {
-  return isFinite(value) && !isNaN(value);
+  return isFinite(value) && !Number.isNaN(value);
 }
 
 export function safeAmount(value: number, fallback = 0): number {
-  if (isNaN(value) || !isFinite(value)) {
+  if (Number.isNaN(value) || !isFinite(value)) {
     return fallback;
   }
   return value;
